@@ -7,7 +7,15 @@ all-features = true
 [advisories]
 # Known vulnerabilities fail the build; so do yanked crates.
 yanked = "deny"
-ignore = []
+ignore = [
+    # chrono / chrono-tz: declared unmaintained (all versions, no fixed release;
+    # https://github.com/chronotope/chrono/issues/1768). Not a vulnerability.
+    # chrono also comes in through rmcp and schemars, so replacing our own use
+    # would not remove it. Review by 2027-03-31, or sooner when rmcp/schemars
+    # drop chrono or a real vulnerability is filed; then migrate to jiff.
+    { id = "RUSTSEC-2026-0543", reason = "chrono: unmaintained, no fixed version" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz: unmaintained, no fixed version" },
+]
 
 [licenses]
 # Permissive licenses only (compatible with this project's MIT license).
